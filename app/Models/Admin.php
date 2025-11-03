@@ -9,8 +9,9 @@ class Admin extends Model
 {
     use HasFactory;
 
+    protected $keyType = 'string';
+
     protected $fillable = [
-        'id',
         'user_id',
         'poste',
     ];

@@ -17,7 +17,19 @@ class AdminFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'id' => (string) \Illuminate\Support\Str::uuid(),
+            'user_id' => \App\Models\User::factory()->create(['role' => 'Admin'])->id,
+            'poste' => fake()->jobTitle(),
         ];
+    }
+
+    public function forExistingUser($userId)
+    {
+        return $this->state(function (array $attributes) use ($userId) {
+            return [
+                'id' => (string) \Illuminate\Support\Str::uuid(),
+                'user_id' => $userId,
+            ];
+        });
     }
 }

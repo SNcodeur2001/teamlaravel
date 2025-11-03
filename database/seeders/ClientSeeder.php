@@ -12,6 +12,9 @@ class ClientSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        $clientUsers = \App\Models\User::where('role', 'Client')->get();
+        foreach ($clientUsers as $user) {
+            \App\Models\Client::factory()->forExistingUser($user->id)->create();
+        }
     }
 }

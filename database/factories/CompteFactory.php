@@ -17,7 +17,12 @@ class CompteFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'id' => (string) \Illuminate\Support\Str::uuid(),
+            'client_id' => \App\Models\Client::factory(),
+            'numero_compte' => fake()->unique()->bothify('##########'),
+            'type' => fake()->randomElement(['Courant', 'Epargne']),
+            'statut' => fake()->randomElement(['Actif', 'Bloque']),
+            'motif_blocage' => fake()->optional()->sentence(),
         ];
     }
 }

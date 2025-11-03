@@ -8,10 +8,12 @@ use Illuminate\Database\Eloquent\Model;
 class Transaction extends Model
 {
     use HasFactory;
+
+    protected $keyType = 'string';
+
     protected $fillable = [
-        'id',
         'compte_id',
-         'type', 
+         'type',
          'montant',
          'destinataire_id'
     ];

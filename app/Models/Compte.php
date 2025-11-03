@@ -8,8 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 class Compte extends Model
 {
     use HasFactory;
+
+    protected $keyType = 'string';
+
     protected $fillable = [
-        'id',
         'client_id',
         'numero_compte',
         'type',

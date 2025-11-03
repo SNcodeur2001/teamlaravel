@@ -12,6 +12,6 @@ class CompteSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        \App\Models\Compte::factory(30)->create();
     }
 }

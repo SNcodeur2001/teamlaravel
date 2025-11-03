@@ -12,6 +12,9 @@ class AdminSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        $adminUsers = \App\Models\User::where('role', 'Admin')->get();
+        foreach ($adminUsers as $user) {
+            \App\Models\Admin::factory()->forExistingUser($user->id)->create();
+        }
     }
 }
