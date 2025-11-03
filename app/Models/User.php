@@ -18,10 +18,34 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'name',
+        'id',
+        'nom',
+        'prenom',
+        'login',
         'email',
         'password',
+        'telephone',
+        'status',
+        'cni',
+        'code',
+        'sexe',
+        'role',
+        'is_verified',
+        'date_naissance',
+
     ];
+    
+    public function admin()
+    {
+        return $this->hasOne(Admin::class);
+    }
+
+
+    public function client()
+    {
+        return $this->hasOne(Client::class);
+    }
+
 
     /**
      * The attributes that should be hidden for serialization.
